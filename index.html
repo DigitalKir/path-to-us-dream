@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Path to US dream</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121417);--surface:light-dark(#fff,#1a1d22);--fg:light-dark(#1c1f24,#e7e9ec);
+--muted:light-dark(#5b616b,#a1a8b3);--line:light-dark(#e1e3e7,#2c3138);--accent:light-dark(#1f4e8c,#86b0ea);--accent-soft:light-dark(#e7eef8,#1c293b);
+--on-accent:light-dark(#fff,#121417);--red:light-dark(#b42318,#f28b82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* mission control look: navy with one gold accent in every theme */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0B1020;--surface:#121A38;--fg:#EEF2FF;--muted:#9AA6C4;--line:#2A3866;
+--accent:#E9B44C;--accent-soft:#2B2614;--on-accent:#0B1020;--red:#FF8F66}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(140% 60% at 50% 0%,#16224A 0%,#0B1020 60%) no-repeat;color:var(--fg);font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+.hide{display:none!important}
+/* lock */
+#lock{min-height:100%;display:grid;place-items:center;padding:24px}
+.cover{width:min(460px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px 28px}
+.cover .kick{color:var(--accent);font-size:13px;font-weight:700;margin:0 0 8px}
+.cover h1{font-size:32px;line-height:1.08;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.cover svg{display:block;width:100%;height:auto;margin:0 0 18px}
+.cover p{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=password]{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:800;cursor:pointer}
+#go{width:100%;min-height:52px;font-size:16.5px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+#err{color:var(--red);font-size:14px;min-height:1.4em;margin-top:10px}
+/* home */
+#home .band{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+#home h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.hero{display:flex;gap:18px;align-items:center;text-decoration:none;color:var(--fg);background:radial-gradient(120% 90% at 30% 40%,#16224A 0%,#0B1020 70%);border:1.5px solid var(--accent);border-radius:20px;padding:18px 20px;margin:22px 0 8px}
+.hero i{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--bg);border:2.5px solid var(--accent);color:var(--accent);box-shadow:0 0 0 6px rgba(233,180,76,.2)}
+.hero i svg{width:32px;height:32px}
+.hero b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.hero span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.hero em{font-style:normal;color:var(--accent);font-weight:800;white-space:nowrap}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.sec{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px}
+.sec h2{font-size:20px;margin:0 0 4px}
+.sec .serves{color:var(--muted);font-size:14px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{display:block;text-decoration:none;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--fg);min-height:44px}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-weight:600;line-height:1.3}
+.card span{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.soon{color:var(--muted);font-size:14px;font-style:italic;margin:0}
+footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+@media(max-width:700px){.sec{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* viewer */
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.bar{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.bar .t{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#frame{flex:1;width:100%;border:0;background:var(--bg)}
+.bar .btn{min-height:40px;font-size:14px}
+#wait{position:fixed;inset:auto 0 0 0;padding:10px 16px;background:var(--accent);color:var(--on-accent);font-size:14px}
+</style></head>
+<body>
+<section id="lock">
+  <form class="cover" id="f" autocomplete="off">
+    <p class="kick">Family portal · mission control</p>
+    <h1>Path to US dream</h1>
+    <svg viewBox="0 0 342 120" role="img" aria-label="Five missions on the path from 2026 to the green card goal"><path d="M16 100 C 120 100, 220 70, 326 16" fill="none" stroke="#33447A" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+      <circle cx="16" cy="100" r="16" fill="#E9B44C" fill-opacity=".2"/><circle cx="16" cy="100" r="10" fill="#0B1020" stroke="#E9B44C" stroke-width="2.5"/><text x="16" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#E9B44C">1</text>
+      <circle cx="90" cy="96" r="10" fill="#0B1020" stroke="#33447A" stroke-width="2"/><text x="90" y="100" text-anchor="middle" font-size="11" font-weight="800" fill="#9AA6C4">2</text>
+      <circle cx="160" cy="84" r="10" fill="#0B1020" stroke="#33447A" stroke-width="2"/><text x="160" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#9AA6C4">3</text>
+      <circle cx="226" cy="62" r="10" fill="#0B1020" stroke="#33447A" stroke-width="2"/><text x="226" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#9AA6C4">4</text>
+      <circle cx="280" cy="38" r="10" fill="#0B1020" stroke="#33447A" stroke-width="2"/><text x="280" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#9AA6C4">5</text>
+      <path d="M326 4l3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1z" fill="#E9B44C"/></svg>
+    <p>Five missions from today to his own calculated path, and every page the family decides with. Enter the family password to open it.</p>
+    <label for="pw">Password</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <div class="row"><button class="btn" id="go" type="submit">Open</button></div>
+    <div id="err" role="alert"></div>
+  </form>
+</section>
+<section id="home" class="hide"><div class="band">
+  <h1>Family pages</h1>
+  <p class="lede">Every current page the family decides with, ordered by decision. Each page shows its sources, the year the data covers and its quality grade.</p>
+  <a class="hero" href="#journey"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></i>
+    <div><b>His journey: five missions</b><span>Grades, the life he wants, the places that lead there, his set, a test drive; ends on his path with dated steps. <em>Open mission control &rarr;</em></span></div></a>
+  <div id="secs" style="margin-top:16px"></div>
+  <footer id="foot"></footer>
+</div></section>
+<section id="view" class="hide">
+  <div class="bar">
+    <button class="btn ghost hide" id="toj" type="button">&larr; His journey</button>
+    <button class="btn ghost" id="back" type="button">Family pages</button>
+    <span class="t" id="vt"></span>
+    <button class="btn ghost hide" id="dl" type="button">Download the workbook</button>
+  </div>
+  <iframe id="frame" title="Page"></iframe>
+</section>
+<div id="wait" class="hide" role="status"></div>
+<script>{
+const SALT='j37rBR1ceOWhvG2YjbnB2A==',ROUNDS=2000000;
+const $=id=>document.getElementById(id);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let key=null,man=null,items={};
+const wait=t=>{$('wait').textContent=t||'';$('wait').classList.toggle('hide',!t)};
+
+async function derive(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ROUNDS,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+async function open(id){
+  const r=await fetch('p/'+id+'.json');if(!r.ok)throw new Error('missing');
+  const j=await r.json();
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct)));
+}
+async function unlock(k){
+  key=k;
+  man=JSON.parse(new TextDecoder().decode(await open('home')));
+  try{const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));sessionStorage.setItem('fp',btoa(String.fromCharCode(...raw)))}catch(e){}
+  renderHome();route();
+}
+function renderHome(){
+  items={};
+  // his journey has its own large entry above; the sections list the family's pages
+  $('secs').innerHTML=man.sections.filter(s=>s.id!=='journey').map(s=>`<div class="sec"><div><h2>${esc(s.title)}</h2><p class="serves">${esc(s.serves)}</p></div><div>`+
+    (s.items.length?`<div class="cards">`+s.items.map(it=>{items[it.id]=it;return `<a class="card" href="#${esc(it.id)}"><b>${esc(it.title)}</b><span>${esc(it.note)} &middot; updated ${esc(it.updated)}</span></a>`}).join('')+`</div>`
+      :`<p class="soon">${esc(s.info||'Being prepared; it appears here when ready.')}</p>`)+`</div></div>`).join('');
+  man.sections.filter(s=>s.id==='journey').forEach(s=>s.items.forEach(it=>{items[it.id]=it}));
+  $('home').querySelector('.hero').classList.toggle('hide',!items.journey);
+  $('foot').textContent='Portal updated '+man.built+'. Private: the pages are encrypted and open only with the family password. Close the tab to lock it again.';
+  $('lock').classList.add('hide');
+}
+async function show(id){
+  const it=items[id];if(!it){location.hash='';return}
+  $('home').classList.add('hide');$('view').classList.remove('hide');$('vt').textContent=it.title;
+  $('dl').classList.toggle('hide',id!=='long-list');$('toj').classList.toggle('hide',id==='journey'||!items.journey);
+  wait('Opening '+it.title+'…');
+  try{
+    const html=new TextDecoder().decode(await open(id));
+    const fr=$('frame');fr.srcdoc=html;
+    fr.onload=()=>{wait('');try{fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+      const h=a.getAttribute('href');let hd='';try{hd=decodeURIComponent(h)}catch(_){hd=h}
+      const fam=[[/Employment Scenarios v\d+\.html/,'road-scenarios'],[/Career Path Simulator v\d+\.html/,'career-simulator'],[/Preparation Guide v\d+/,'prepare-guide']].find(f=>f[0].test(hd));
+      if(fam){e.preventDefault();if(items[fam[1]])location.hash=fam[1];else alertMsg('That page is coming to the portal soon.');return}
+      const m=h.match(/^(?:\.\.\/)*(?:[\w-]+\/)*([\w-]+)\.html(#.*)?$/);
+      if(m){e.preventDefault();if(items['dossier-'+m[1]])location.hash='dossier-'+m[1];else alertMsg('That dossier is coming to the portal soon.')}
+      else if(/^https?:/i.test(h)){a.target='_blank';a.rel='noopener'}})}catch(e){}};
+  }catch(e){wait('');alertMsg('Opening this page failed. Go back and try again.')}
+}
+function alertMsg(t){wait(t);setTimeout(()=>wait(''),4000)}
+// the portal opens on his journey (mission control); "Family pages" lists everything else
+function route(){
+  const id=location.hash.slice(1);
+  if(id&&id!=='home'&&items[id])show(id);
+  else if(id!=='home'&&items.journey)show('journey');
+  else{$('view').classList.add('hide');$('frame').srcdoc='';$('home').classList.remove('hide');wait('')}
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('err').textContent='';$('go').disabled=true;wait('Checking the password…');
+  try{await unlock(await derive($('pw').value));$('pw').value=''}
+  catch(err){key=null;$('err').textContent=window.crypto&&crypto.subtle?'That password does not open the portal. Check it and try again.':'This browser cannot open encrypted pages. Try a current Chrome, Safari, Edge or Firefox.'}
+  finally{$('go').disabled=false;wait('')}
+});
+$('back').addEventListener('click',()=>{location.hash='home'});
+$('toj').addEventListener('click',()=>{location.hash='journey'});
+$('dl').addEventListener('click',async()=>{
+  try{
+    wait('Preparing the workbook…');
+    const data=await open('workbook');const name=man.workbook;
+    const d=window.claude&&await window.claude.use('downloads');
+    if(d){await d.save({filename:name,data:new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});wait('')}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();wait('')}
+  }catch(e){alertMsg('The download did not start. Try again, or ask the adviser for the file.')}
+});
+addEventListener('hashchange',()=>{if(key)route()});
+(async()=>{try{const s=sessionStorage.getItem('fp');if(s){await unlock(await crypto.subtle.importKey('raw',b64(s),{name:'AES-GCM'},true,['decrypt']))}}catch(e){key=null}})();
+}</script>
+</body></html>
